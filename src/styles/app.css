@@ -1,0 +1,329 @@
+.app {
+  height: 100%;
+  display: grid;
+  grid-template-rows: 52px minmax(0, 1fr) minmax(0, 330px) 80px;
+  /* minmax(0, …) impide que contenido ancho (regla, ondas) ensanche la app */
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.app > * {
+  min-width: 0;
+}
+
+.timeline-area {
+  min-height: 0;
+  display: flex;
+}
+
+.chain-area {
+  min-height: 0;
+  overflow: auto;
+  border-top: 1px solid var(--border);
+  background: var(--panel);
+  padding: 14px 22px;
+}
+
+/* Avisos */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 96px;
+  transform: translateX(-50%);
+  max-width: min(560px, 90vw);
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--panel-3);
+  border: 1px solid var(--border-2);
+  box-shadow: var(--shadow);
+  animation: toast-in 0.18s ease-out;
+  z-index: 50;
+}
+.toast.ok {
+  border-color: rgba(var(--ok-rgb), 0.5);
+}
+.toast.error {
+  border-color: rgba(var(--rec-rgb), 0.6);
+  color: #ffd2d9;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+}
+
+/* ---------- Efectos plegables (ver la sesión completa) ---------- */
+.studio-app.effects-collapsed {
+  --effects-h: 48px;
+}
+.studio-app.effects-collapsed > .chain-area {
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+.studio-app > .chain-area {
+  position: relative;
+}
+.studio-app .chain-area .rack-toolbar {
+  padding-right: 150px; /* sitio para «Ocultar efectos» */
+}
+.effects-collapse {
+  position: absolute;
+  top: 11px;
+  right: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  font-size: 11px;
+  color: var(--muted);
+  background: linear-gradient(#241e1f, #191515);
+  border: 1px solid var(--border-2);
+  border-radius: 7px;
+  cursor: pointer;
+}
+.effects-collapse:hover {
+  color: var(--text);
+  border-color: var(--dim);
+}
+.effects-bar {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  height: 36px;
+  padding: 0 12px;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: left;
+  background: linear-gradient(#241e1f, #1a1516);
+  border: 1px solid var(--border-2);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.effects-bar:hover {
+  border-color: rgba(var(--accent-rgb), 0.5);
+  color: var(--text);
+}
+.effects-bar-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+  font-weight: 600;
+  color: var(--text);
+}
+.effects-bar-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.effects-bar-info i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+.effects-bar-info em {
+  font-style: normal;
+  color: var(--dim);
+}
+.effects-bar-open {
+  flex: none;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ---------- Proyectos ---------- */
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 340px;
+  margin: 12px 0;
+  overflow-y: auto;
+}
+.projects-empty {
+  padding: 18px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  border: 1px dashed var(--border-2);
+  border-radius: 8px;
+}
+.project-row {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+}
+.project-open {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 12px;
+  text-align: left;
+  background: var(--panel-3);
+  border: 1px solid var(--border-2);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.project-open:hover:not(:disabled) {
+  border-color: rgba(var(--accent-rgb), 0.6);
+}
+.project-open:disabled {
+  cursor: default;
+}
+.project-row.current .project-open {
+  border-color: rgba(var(--accent-rgb), 0.5);
+  background: rgba(var(--accent-rgb), 0.07);
+}
+.project-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.project-name em {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.project-meta {
+  font-size: 11px;
+  color: var(--muted);
+}
+.project-delete {
+  flex: none;
+  width: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--border-2);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 11px;
+}
+.project-delete:hover:not(:disabled) {
+  color: var(--rec);
+  border-color: rgba(var(--rec-rgb), 0.6);
+}
+.project-delete.confirm {
+  width: 72px;
+  color: #fff;
+  background: var(--rec);
+  border-color: var(--rec);
+}
+.projects-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.projects-footer .modal-actions {
+  margin: 0;
+}
+
+/* Nombre del proyecto editable y estado de guardado (cabecera) */
+.session-name-btn {
+  max-width: 260px;
+  padding: 0 4px;
+  font: inherit;
+  font-weight: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  cursor: text;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.session-name-btn:hover {
+  border-color: var(--border-2);
+}
+.session-name-input {
+  width: 220px;
+  padding: 0 4px;
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--accent);
+  border-radius: 5px;
+}
+.save-state.error {
+  color: var(--rec);
+}
+
+/* ---------- Productor IA: notas de progreso y medición ---------- */
+.claude-note {
+  margin: 2px 0 2px 10px;
+  padding: 4px 10px;
+  border-left: 2px solid var(--border-2);
+  font-size: 11px;
+  font-style: italic;
+  color: var(--muted);
+}
+.claude-analysis {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-2);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.02);
+  font-size: 11px;
+}
+.claude-analysis > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.claude-analysis ul {
+  margin: 2px 0 0;
+  padding-left: 16px;
+  color: var(--muted);
+}
+
+/* ---------- Colores de la foto: degradado en los elementos principales ---------- */
+.btn.primary,
+.studio-app .btn.primary {
+  background: var(--accent-grad);
+  border-color: transparent;
+  color: var(--on-accent);
+  box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.12);
+}
+.btn.primary:hover:not(:disabled),
+.studio-app .btn.primary:hover:not(:disabled) {
+  background: var(--accent-grad);
+  filter: brightness(1.08) saturate(1.05);
+  box-shadow: 0 0 22px rgba(232, 80, 143, 0.22);
+}
+.pslider-fill {
+  background: var(--accent-grad);
+  opacity: 1;
+}
+.seg button.on {
+  background: var(--accent-grad);
+}

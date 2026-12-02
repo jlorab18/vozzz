@@ -1,0 +1,269 @@
+/* ---------- Panel de grabación ---------- */
+.rec-panel {
+  position: fixed;
+  left: 16px;
+  bottom: 92px;
+  width: 380px;
+  max-height: calc(100vh - 160px);
+  overflow: auto;
+  padding: 16px 18px;
+  background: var(--panel-2);
+  border: 1px solid var(--border-2);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  z-index: 40;
+  user-select: none;
+}
+.rec-title {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+.rec-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+.rec-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.rec-hint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--dim);
+}
+.rec-hint b {
+  color: var(--muted);
+}
+.rec-error {
+  margin: 0;
+  font-size: 12px;
+  color: #ff8a9c;
+}
+.rec-small {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.rec-meter-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.rec-meter-row input[type='range'] {
+  flex: 1;
+}
+
+.select {
+  width: 100%;
+  height: 34px;
+  padding: 0 8px;
+  font: inherit;
+  color: var(--text);
+  background: var(--panel-3);
+  border: 1px solid var(--border-2);
+  border-radius: 8px;
+}
+
+input[type='range'] {
+  accent-color: var(--accent);
+}
+
+.lat-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 6px 14px;
+  font-size: 13px;
+}
+.lat-grid > span {
+  color: var(--muted);
+}
+.lat-grid b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.lat-grid b.dim {
+  color: var(--dim);
+  text-decoration: line-through;
+}
+.lat-grid b.accent {
+  color: var(--accent-2);
+}
+.lat-manual {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.lat-manual input[type='range'] {
+  flex: 1;
+  min-width: 0;
+}
+.num {
+  width: 58px;
+  height: 26px;
+  padding: 0 6px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border-2);
+  border-radius: 6px;
+}
+.link-btn {
+  padding: 0;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--accent-2);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* ---------- Vúmetro ---------- */
+.meter {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 140px;
+}
+.rec-meter-row .meter {
+  flex: 1;
+  width: auto;
+}
+.meter-track {
+  position: relative;
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.meter-fill {
+  height: 100%;
+  width: 0;
+  background: var(--ok);
+}
+.meter-mark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.35);
+}
+.meter-clip {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--panel-3);
+  border: 1px solid var(--border-2);
+}
+.meter-clip.on {
+  background: var(--rec);
+  border-color: var(--rec);
+  box-shadow: none;
+}
+
+/* ---------- Botón «Oírme» ---------- */
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 17px;
+  background: var(--panel-3);
+  border: 1px solid var(--border-2);
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.pill-btn:hover {
+  color: var(--text);
+}
+.pill-btn.on {
+  color: var(--accent);
+  background: rgba(var(--ok-rgb), 0.2);
+  border-color: var(--ok);
+}
+
+/* ---------- Estado de grabación ---------- */
+.rec-btn.recording {
+  animation: rec-pulse 1.1s ease-in-out infinite;
+}
+@keyframes rec-pulse {
+  50% {
+    box-shadow: 0 0 0 8px rgba(var(--rec-rgb), 0.18);
+  }
+}
+.time-display.recording {
+  color: var(--rec);
+  border-color: rgba(var(--rec-rgb), 0.5);
+}
+.icon-btn.error {
+  color: var(--rec);
+}
+.rec-badge {
+  color: var(--rec);
+  font-weight: 700;
+}
+.track-row.recording .track-lane {
+  background: rgba(var(--rec-rgb), 0.06);
+}
+
+/* ---------- Modal ---------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 60;
+}
+.modal {
+  width: min(460px, 92vw);
+  padding: 20px 22px;
+  background: var(--panel-2);
+  border: 1px solid var(--border-2);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  line-height: 1.5;
+}
+.modal-title {
+  margin: 0 0 10px;
+  font-size: 17px;
+}
+.modal p {
+  margin: 0 0 10px;
+}
+.modal .muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* Modo del monitor: directo / con efectos */
+.monitor-mode { margin-top: 8px; }
+.rec-hint.rec-warn { color: #f0a868; }

@@ -1,0 +1,363 @@
+.timeline {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+/* Regla */
+.timeline-ruler-row {
+  flex: none;
+  display: flex;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+.ruler-corner {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 8px 0 12px;
+  border-right: 1px solid var(--border);
+}
+.ruler-corner-label {
+  flex: 1;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--dim);
+}
+.ruler {
+  display: block;
+  cursor: pointer;
+}
+
+/* Zona con scroll */
+.timeline-scroll {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.timeline-content {
+  position: relative;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.timeline-filler {
+  flex: 1;
+  min-height: 40px;
+  cursor: text;
+}
+
+/* Pistas */
+.track-row {
+  flex: none;
+  display: flex;
+  border-bottom: 1px solid var(--border);
+}
+
+.track-header {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 10px 0 16px;
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+  cursor: pointer;
+}
+.track-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.track-vol {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.track-vol input[type='range'] {
+  flex: 1;
+  min-width: 0;
+  height: 14px;
+  margin: 0;
+}
+.track-db {
+  width: 52px;
+  text-align: right;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.track-header .meter {
+  width: auto;
+}
+.track-header .meter-track {
+  height: 5px;
+}
+.track-header .meter-clip {
+  width: 6px;
+  height: 6px;
+}
+.lane-empty {
+  position: absolute;
+  inset: 8px 12px;
+  display: flex;
+  align-items: center;
+  padding-left: 12px;
+  border: 1px dashed var(--border-2);
+  border-radius: 8px;
+  color: var(--dim);
+  font-size: 13px;
+  pointer-events: none;
+}
+.track-row.selected .lane-empty {
+  border-color: var(--track-color, var(--accent));
+  color: var(--muted);
+}
+.track-header::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--track-color);
+  opacity: 0.55;
+}
+.track-row.selected .track-header {
+  background: var(--panel-3);
+}
+.track-row.selected .track-header::before {
+  opacity: 1;
+}
+
+.track-meta {
+  flex: 1;
+  min-width: 0;
+}
+.track-name {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.track-kind {
+  margin-top: 2px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.track-name-input {
+  width: 100%;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  padding: 1px 4px;
+  user-select: text;
+}
+
+.track-buttons {
+  display: flex;
+  gap: 4px;
+}
+.tbtn {
+  min-width: 26px;
+  height: 24px;
+  padding: 0 4px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  border: 1px solid var(--border-2);
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tbtn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.tbtn:hover:not(:disabled) {
+  color: var(--text);
+  border-color: var(--dim);
+}
+.tbtn.on-mute {
+  color: var(--warn);
+  background: rgba(var(--warn-rgb), 0.18);
+  border-color: rgba(var(--warn-rgb), 0.5);
+}
+.tbtn.on-solo {
+  color: var(--ok);
+  background: rgba(var(--ok-rgb), 0.16);
+  border-color: rgba(var(--ok-rgb), 0.5);
+}
+.tbtn.danger:hover:not(:disabled) {
+  color: var(--rec);
+  border-color: rgba(var(--rec-rgb), 0.6);
+}
+
+.track-lane {
+  position: relative;
+  flex: none;
+  cursor: text;
+}
+.track-row.selected .track-lane {
+  background: rgba(255, 255, 255, 0.025);
+}
+.lane-sticky {
+  position: sticky;
+  top: 0;
+  height: 100%;
+}
+.waveform {
+  display: block;
+}
+.track-row.muted .waveform {
+  opacity: 0.3;
+}
+
+/* Cursor */
+.playhead-layer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+.playhead,
+.cursor-mark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -1px;
+  width: 2px;
+  will-change: transform;
+}
+.playhead {
+  background: var(--playhead);
+  box-shadow: none;
+}
+.cursor-mark {
+  display: none;
+  background: var(--accent);
+  opacity: 0.6;
+}
+
+/* Vacío / arrastrar */
+.timeline-empty {
+  position: absolute;
+  inset: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 2px dashed var(--border-2);
+  border-radius: 14px;
+  color: var(--muted);
+}
+.timeline-empty p {
+  margin: 0 0 6px;
+}
+.timeline.drag-over .timeline-scroll {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  background: rgba(var(--accent-rgb), 0.06);
+}
+
+/* ---------- Bucle (zona sobre las pistas) ---------- */
+.loop-layer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 4;
+}
+.loop-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgba(var(--accent-rgb), 0.035);
+  border-left: 1px dashed rgba(var(--accent-rgb), 0.35);
+  border-right: 1px dashed rgba(var(--accent-rgb), 0.35);
+}
+.loop-zone.on {
+  background: rgba(var(--accent-rgb), 0.07);
+  border-left: 1px solid rgba(var(--accent-rgb), 0.7);
+  border-right: 1px solid rgba(var(--accent-rgb), 0.7);
+}
+
+/* ---------- Tomas (comping) ---------- */
+.tbtn.on-takes {
+  color: var(--accent);
+  border-color: rgba(var(--accent-rgb), 0.5);
+  background: rgba(var(--accent-rgb), 0.12);
+}
+.take-row {
+  flex: none;
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.18);
+}
+.take-header {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px 0 28px;
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+  font-size: 12px;
+}
+.take-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--track-color);
+}
+.take-dot.on {
+  background: var(--track-color);
+}
+.take-name {
+  flex: 1;
+  min-width: 0;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.take-lane {
+  position: relative;
+  flex: none;
+  cursor: crosshair;
+}
+.take-range {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  background: rgba(var(--accent-rgb), 0.25);
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  pointer-events: none;
+}

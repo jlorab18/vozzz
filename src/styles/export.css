@@ -1,0 +1,90 @@
+/* ---------- Diálogo de exportación ---------- */
+.exp-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+.exp-section .check {
+  margin: 2px 0 0;
+}
+.exp-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.seg {
+  display: flex;
+  padding: 3px;
+  gap: 3px;
+  background: var(--bg);
+  border: 1px solid var(--border-2);
+  border-radius: 9px;
+}
+.seg button {
+  flex: 1;
+  min-width: 0;
+  height: 30px;
+  padding: 0 10px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.seg button:hover:not(:disabled) {
+  color: var(--text);
+}
+.seg button.on {
+  color: var(--on-accent);
+  font-weight: 600;
+  background: var(--accent);
+}
+.seg button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.exp-summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--muted);
+}
+.exp-summary b {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.exp-progress {
+  position: relative;
+  height: 26px;
+  margin-bottom: 14px;
+  border-radius: 7px;
+  background: var(--bg);
+  border: 1px solid var(--border-2);
+  overflow: hidden;
+}
+.exp-progress-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: rgba(var(--accent-rgb), 0.45);
+  transition: width 0.15s linear;
+}
+.exp-progress span {
+  position: relative;
+  display: block;
+  line-height: 24px;
+  text-align: center;
+  font-size: 12px;
+}
